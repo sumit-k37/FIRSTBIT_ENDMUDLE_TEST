@@ -72,6 +72,8 @@ LIMIT 1 OFFSET 1;
 
 
 ******3.Library Late Fee Cal Using Stored Func****
+
+
 1.CREATE TABLE borrow_records (
     borrow_id INT PRIMARY KEY,
     student_name VARCHAR(100) NOT NULL,
@@ -155,9 +157,8 @@ END //
 
 DELIMITER ;
 
-3,Test calls
+3 Test calls
 CALL deposit_money(1001, 2000.00);
-CALL deposit_money(1001, 0.00);
 
 SELECT * FROM bank_accounts WHERE account_id = 1001;
 
@@ -199,23 +200,3 @@ BEGIN
 END //
 
 
-
-4.CREATE TRIGGER upd_stock
-
-AFTER INSERT ON sales
-FOR EACH ROW
-BEGIN
-    UPDATE products 
-    SET stock_quantity = stock_quantity - NEW.quantity_sold 
-    WHERE product_id = NEW.product_id;
-END //
-
-DELIMITER ;
-
-
-
-5.Valid sale & stock check
-INSERT INTO sales VALUES (501, 1, 3);
-SELECT 'Sale recorded successfully.' AS status;
-
-SELECT product_name, stock_quantity AS rem_stk FROM products WHERE product_id = 1;
